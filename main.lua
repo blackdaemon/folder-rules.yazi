@@ -27,7 +27,7 @@ local function apply_yazi_defaults(sort)
 	return sort
 end
 
-local function setup(options)
+local function setup(_, options)
 	options = options or defaults
 	local rules = options.rules or defaults.rules
 
