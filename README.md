@@ -15,7 +15,7 @@ Symlink the repository into Yazi's plugin directory:
 
 ```sh
 mkdir -p ~/.config/yazi/plugins
-ln -s /home/pavel/gitrepos/yazi-folder-rules ~/.config/yazi/plugins/folder-rules.yazi
+ln -s /path/to/folder-rules.yazi ~/.config/yazi/plugins/folder-rules.yazi
 ```
 
 Using a symlink means changes made in this repository are immediately available to Yazi. If the destination already exists, remove it or choose a different plugin name before creating the link.
@@ -33,10 +33,8 @@ Restart Yazi after changing the configuration.
 Install the repository with Yazi's package manager:
 
 ```sh
-ya pkg add OWNER/yazi-folder-rules
+ya pkg add blackdaemon/folder-rules
 ```
-
-Replace `OWNER` with the repository's GitHub owner.
 
 Then enable it in `~/.config/yazi/init.lua`:
 
@@ -78,6 +76,12 @@ Each `sort` table can set any of these fields:
 Call `setup()` without arguments to retain the built-in `Downloads` rule described above.
 
 The plugin uses Yazi's `ind-sort` event, so rules are applied whenever Yazi determines the sorting settings for a directory.
+
+## Compatibility
+
+Works on Yazi 26.9.1 and on Yazi nightly (tested with the nightly build of 2026-12-03, `7edd4cc`).
+No specific action is needed on nightly: the `ind-sort` event and the `rt.mgr` sort settings it relies on are
+unchanged there.
 
 ## License
 
